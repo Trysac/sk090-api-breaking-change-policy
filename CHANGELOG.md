@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `api-policy classify` CLI with rules SK090-R01 to SK090-R06, JSON and Markdown output, a documented changes format, the Lite skill and the Pro pack.
 - Initial project structure from the factory utility template.

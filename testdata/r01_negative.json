@@ -1,0 +1,1 @@
+[{"kind":"add_optional_field","target":"GET /users/{id}#nickname"}]

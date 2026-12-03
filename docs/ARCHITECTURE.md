@@ -1,30 +1,19 @@
 # Architecture
 
-## Purpose
+`apibreakingchangepolicy` is a single Go package plus a thin command, `cmd/api-policy`.
 
-`github.com/Trysac/sk090-api-breaking-change-policy` is a small, dependency-free Go library: Classify API contract changes as breaking, risky or safe and define a deprecation and versioning policy. Reads a change list or OpenAPI snippets; outputs a policy and per-change verdicts
-
-## Shape
-
-```text
-caller code --> package apibreakingchangepolicy (repository root)
-                    |
-                    +-- pure functions, no I/O, no global mutable state
-                    +-- internal/ (optional private helpers)
-```
-
-- **Public API**: every exported identifier of the root package. Unexported identifiers and
-  `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
-  custom one) instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+| File | Role |
+|---|---|
+| `apibreakingchangepolicy.go` | types, rule ids, `Classify` |
+| `parse.go` | `ParseChanges` (JSON or Markdown) and `ParsePolicy` |
+| `report.go` | JSON and Markdown rendering |
+| `cli.go` | `Run`, the testable command line |
 
 ## Decisions
 
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- All logic is pure: `Run` receives its writers and a `readFile` function, so no test touches the network, the clock or the environment.
+- One typed `Error` with a stable `Code` is returned for every failure; messages quote at most 32 characters of untrusted input.
+- Inputs have size limits (1 MiB, 10000 changes, 200 characters per field); the format has no recursion beyond the JSON decoder.
+- Findings are emitted in input order and, per change, in rule order, so output is deterministic.
+- The policy file is a flat YAML subset parsed by hand to keep the module dependency free.
+- The Lite skill reimplements only R01 in POSIX sh and awk so it works without building the CLI.

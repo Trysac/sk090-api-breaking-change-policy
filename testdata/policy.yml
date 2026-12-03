@@ -1,0 +1,4 @@
+# Policy sample, data only, never executed
+min_deprecation_days: 90
+versioning: header
+require_sunset_header: true

@@ -1,0 +1,1 @@
+{"changes":[{"id":"c1","kind":"remove_field","target":"GET /users/{id}#email","new_version":true}]}

@@ -1,5 +1,9 @@
-// Package apibreakingchangepolicy is a small, dependency-free Go library: Classify API contract changes as breaking, risky or safe and define a deprecation and versioning policy. Reads a change list or OpenAPI snippets; outputs a policy and per-change verdicts
+// Package apibreakingchangepolicy classifies API contract changes as breaking,
+// risky or safe and drafts a deprecation and versioning policy.
 //
-// The public API is every exported identifier of this root package. Functions are pure: they do
-// no I/O, keep no global mutable state and report invalid input through returned errors.
+// The input is a list of already detected changes, written as JSON or as
+// Markdown bullets (see ParseChanges). Classify applies the SK090 rules and
+// returns a Report that can be rendered as JSON or Markdown. Run implements
+// the api-policy command line on top of these functions and performs no
+// network access and no environment reads.
 package apibreakingchangepolicy
