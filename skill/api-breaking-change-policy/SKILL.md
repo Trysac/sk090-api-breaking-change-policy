@@ -1,6 +1,8 @@
 ---
 name: api-breaking-change-policy
 description: "Classify API contract changes as breaking, risky or safe and define a deprecation and versioning policy. Reads a change list or OpenAPI snippets; outputs a policy and per-change verdicts. Use when an API contract changes or a deprecation and versioning policy is needed."
+metadata:
+  version: "1.0.0"
 ---
 
 # API breaking change policy (Lite)
@@ -12,6 +14,14 @@ Classify contract changes that were already detected and draft a deprecation pol
 - "Does this change break the API?" or "define how to deprecate an endpoint".
 - A diff of an OpenAPI file or routes with removed fields or changed types.
 - A request for a versioning policy, or `Deprecation` and `Sunset` headers.
+
+## When NOT to use
+
+- Writing the API documentation: use api-docs-diataxis.
+- Verifying consumers against a provider: use contract-testing-pact.
+- Generating an OpenAPI diff from two specs: run a diff tool and feed its change list here.
+- Agent tool schemas: use mcp-tool-design.
+- Customer release notes for the change: use release-notes-for-stakeholders.
 
 ## Agent flow
 
