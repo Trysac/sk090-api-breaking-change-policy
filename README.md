@@ -12,6 +12,10 @@ go install github.com/Trysac/sk090-api-breaking-change-policy/cmd/api-policy@lat
 
 The free Lite skill in `skill/api-breaking-change-policy/` needs no build: it ships POSIX sh and awk scripts.
 
+## Use it in an agent
+
+To use it in an agent, copy the folder `skill/api-breaking-change-policy/` to where it looks for skills (Claude Code: `~/.claude/skills/`), start a new session and ask for the task ("Does this change break the API?") or call `/api-breaking-change-policy`.
+
 ## Usage
 
 ```sh
